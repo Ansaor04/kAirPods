@@ -13,5 +13,8 @@
             <label>Show pulse animation when connected</label>
             <default>true</default>
         </entry>
+        <entry name="lastCaseBattery" type="Int">
+            <default>-1</default>
+        </entry>
     </group>
 </kcfg>

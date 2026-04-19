@@ -8,8 +8,31 @@ Card {
 
     property var device: null
 
+    readonly property bool caseAvailable: !!device?.battery?.case?.level
+    readonly property int caseLevel: device?.battery?.case?.level ?? 0
+    readonly property bool isCaseCharging: !!device?.battery?.case?.charging
+
+    onCaseAvailableChanged: {
+        if (caseAvailable) {
+            plasmoid.configuration.lastCaseBattery = caseLevel
+        }
+    }
+    onCaseLevelChanged: {
+        if (caseAvailable) {
+            plasmoid.configuration.lastCaseBattery = caseLevel
+        }
+    }
+
+    function calculateHeight() {
+        if(!hasAnyCaseData) return Kirigami.Units.gridUnit * 8
+        return Kirigami.Units.gridUnit * (caseAvailable ? 10 : 12)
+    }
+
+    readonly property int  displayCaseLevel: caseAvailable ? caseLevel : plasmoid.configuration.lastCaseBattery
+    readonly property bool hasAnyCaseData:   caseAvailable || plasmoid.configuration.lastCaseBattery >= 0
+
     title: i18n("Battery")
-    implicitHeight: Kirigami.Units.gridUnit * 8
+    implicitHeight: calculateHeight()
 
     function formatBatteryTime(minutes) {
         if (!minutes || minutes <= 0) return ""
@@ -76,6 +99,28 @@ Card {
                     inEar: !!device?.ear_detection?.right_in_ear
                 }
             }
+
+            // Battery case module along with separator
+            ColumnLayout {
+                visible: hasAnyCaseData
+                Layout.fillWidth: true
+                Layout.preferredHeight: visible ? implicitHeight : 0
+
+                Rectangle {
+                    Layout.fillWidth: true
+                    height: 1
+                    color: Kirigami.ColorUtils.adjustColor(
+                    Kirigami.Theme.textColor, {"alpha": -220})
+                }
+
+                CaseBatteryIndicator {
+                    Layout.fillWidth: true
+                    caseLevel: displayCaseLevel
+                    isCharging: isCaseCharging
+                    isLastSeen: !caseAvailable
+                }
+            }
+
 
             // Battery TTL estimate
             Text {

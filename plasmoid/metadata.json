@@ -1,8 +1,8 @@
 {
 	"KPackageStructure": "Plasma/Applet",
 	"KPlugin": {
-		"Id": "org.kairpods.plasma",
-		"Name": "kAirPods",
+		"Id": "org.kairpods.ansaor04.plasma",
+		"Name": "Ansaor's dev kAirPods",
 		"Description": "AirPods management for KDE Plasma",
 		"Icon": "audio-headphones",
 		"Category": "System Information",
